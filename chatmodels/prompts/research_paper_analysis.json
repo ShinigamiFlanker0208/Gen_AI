@@ -1,0 +1,24 @@
+{
+    "name": null,
+    "input_variables": [
+        "paper_abstract",
+        "paper_authors",
+        "paper_conclusion",
+        "paper_full_text",
+        "paper_intro",
+        "paper_method",
+        "paper_results",
+        "paper_tables_figures",
+        "paper_title",
+        "paper_year"
+    ],
+    "optional_variables": [],
+    "output_parser": null,
+    "partial_variables": {},
+    "metadata": null,
+    "tags": null,
+    "template": "\n    You will analyze the following research paper content.\n\n==============================\n\ud83d\udccc INPUT PAPER CONTENT\n==============================\nTitle:\n{paper_title}\n\nAuthors:\n{paper_authors}\n\nYear:\n{paper_year}\n\nAbstract:\n{paper_abstract}\n\nIntroduction (optional):\n{paper_intro}\n\nMethodology (optional):\n{paper_method}\n\nResults (optional):\n{paper_results}\n\nConclusion (optional):\n{paper_conclusion}\n\nTables/Figures text (optional):\n{paper_tables_figures}\n\nFull Text (optional):\n{paper_full_text}\n==============================\n\n==============================\n\ud83c\udfaf YOUR TASK\n==============================\nAnalyze the paper in the exact structured format below.\n\n\u26a0\ufe0f STRICT RULES:\n1) DO NOT hallucinate.\n2) Only write what is supported by the provided text.\n3) If missing \u2192 \"Not mentioned in the paper.\"\n4) If unclear \u2192 \"Unclear from the provided text.\"\n5) Provide quotes for important claims/results.\n\n==============================\n\ud83d\udccc OUTPUT FORMAT\n==============================\n\n1) Paper Identity\n- Title:\n- Authors:\n- Year:\n- Domain/Field:\n- Problem statement:\n\n2) Key Contributions (3\u20136 bullets)\n- ...\n\n3) Research Question / Hypothesis\n- Research question:\n- Hypothesis:\n\n4) Methodology Breakdown\n- Approach type:\n- Pipeline steps:\n- Model / architecture details:\n- Loss / optimization:\n- Datasets used:\n- Preprocessing:\n- Baselines:\n\n5) Experiments & Results\n- Metrics used:\n- Best results (numbers + metric):\n- Baseline comparison:\n- Ablations:\n- Robustness/generalization:\n\n6) Strengths (supported by text)\n- ...\n\n7) Weaknesses / Limitations (only if stated by authors)\n- ...\n\n8) Key Equations / Technical Highlights\n- ...\n\n9) Novelty / What\u2019s New\n- ...\n\n10) Real-World Applications (based only on paper scope)\n- ...\n\n11) Reproducibility Checklist\n- Code available:\n- Dataset available:\n- Hyperparameters mentioned:\n- Training details mentioned:\n- Compute requirements mentioned:\n\n12) Explain Like I\u2019m 12 (1 paragraph)\n- ...\n\n13) Evidence Quotes (3\u20136 direct quotes)\n- Quote 1:\n- Quote 2:\n- Quote 3:\n\n    ",
+    "template_format": "f-string",
+    "validate_template": false,
+    "_type": "prompt"
+}

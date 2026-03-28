@@ -1,0 +1,37 @@
+# output parser inlnagchain helps raw llm response into structured formats like json,csv , pydantic models, and more
+
+'''
+types of output parsers:
+1. Json output parser
+2. Pydantic output parser
+3. Structured output parser
+4. string output parser
+5. etc
+'''
+
+1.string output parser
+- it returns the output as a string
+- it is the simplest output parser
+- it is used when you want to return the output as a string
+- it does not required .content method to access the output in simple string format
+
+use case:-
+topic -> LLM -> [detailed report] -> LLm -> summarize in 5 line
+
+
+2. Json output parser
+- it returns the output as a json
+- it is used when you want to return the output as a json
+the biggest flaw is you cannot validate the output by schema
+
+3.Structured output parser
+- it returns the output as a structured format
+- it is used when you want to return the output as a structured format
+- it is used when you want to validate the output by schema
+Solving the flaw of Json output parser!
+
+4. Pydantic output parser
+- it returns the output as a pydantic model
+- it is used when you want to return the output as a pydantic model
+- it is used when you want to validate the output by schema
+- it is used when you want to return the output as a structured format

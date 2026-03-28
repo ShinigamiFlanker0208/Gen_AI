@@ -1,0 +1,14 @@
+what are chains and why chains are needed?
+LLM -> apps
+making the execution of multiple LLM calls easier and automated is and can be done using
+chains
+
+chains basically creates the pipeline for the entire workflow
+where the output of previous step acts as input to the next step
+
+helps to make parellel execution
+also can be used for sequential execution and conditionals alsp
+
+
+SEQUENTIAL CHAIN
+topic -> LLM -> parser -> clean output -> LLM -> parser-> Final Output

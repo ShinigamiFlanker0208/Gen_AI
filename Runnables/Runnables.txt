@@ -1,0 +1,15 @@
+Why do runnables exist?
+ -becuase it handles all the complexities the heavy loading without having the user mention it explicitly
+ -runnables helps to remove the redundant tasks into sum built-in functions(that means chain)
+-it made the redundant complex code like making RAG apps to simple built-in funciton
+
+	-Standardizes the code for seamless connection to reduce complexities
+
+
+What are Runnables?
+-unit of work:-input->process->output
+-common interface:-invoke(),batch(),stream()
+-connecting these common interface is seamless and makes the execution very good and efficient
+-connecting multiple runnables in-to a single runnables makes a bigger runnable and forms a bigger runnable
+and after that also it is extremly simple
+-each runnable has its purpose but the connection of these runnables with each other is seamless and efficient
