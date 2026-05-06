@@ -1,0 +1,82 @@
+text splitting is the process of breaking large chunks of text into smaller manageable
+pieces(chunks) that an LLm can handle effectively
+
+# WHY IS IT EVEN IMPORTANT
+-LLM has context ingestion length
+splitting allows us to pass large corpus without overflowing the context window
+
+-semantic searches ,embeddings ,summarization everything works better with text
+splitting(gives the entire text a distinct and unique context which makes it
+better to use it in the pipeline because of better precision and accuracy)
+
+
+
+
+# types of text splitting
+length based splitting:-the splitting is done based on the characters length once
+a particular length is reached the chunk is chunked out and ingested to the
+LLM
+
+
+Length-based
+An intuitive strategy is to split documents based on their length. This is simple yet effective approach ensures that each chunk doesn’t exceed a specified size limit. Key benefits of length-based splitting:
+Straightforward implementation
+Consistent chunk sizes
+Easily adaptable to different model requirements
+Types of length-based splitting:
+Token-based: Splits text based on the number of tokens, which is useful when working with language models.
+Character-based: Splits text based on the number of characters, which can be more consistent across different types of text.
+
+Disadvantage:-
+linguistic structure
+semantic similarity
+grammar is lost
+
+Splitting by character - Text splitter integration guide
+
+Copy page
+
+Documentation Index
+Fetch the complete documentation index at: https://docs.langchain.com/llms.txt
+
+Use this file to discover all available pages before exploring further.
+
+Character-based splitting is the simplest approach to text splitting. It divides text using a specified character sequence (default: "\n\n"), with chunk length measured by the number of characters.
+Key points:
+How text is split: by a given character separator.
+How chunk size is measured: by character count.
+You can choose between:
+.split_text — returns plain string chunks.
+.create_documents — returns LangChain Document objects, useful when metadata needs to be preserved for downstream tasks.
+
+chunk_overlap:-basically glues the 2 chunks connecting two chunks with each other
+ultimately helping the chunking strategy to retain the semantic and linguistic format
+
+we will have to find the sweet spot to find the best spot between the tradeoff
+
+
+#2. Text-Structured Based
+\n\n para
+\n line
+_word
+''char
+Recursive chunking (like the RecursiveCharacterTextSplitter in LangChain) often feels like it should be heavy because "recursion" usually implies a deep, complex search tree. However, its speed comes from the fact that it is a heuristic-driven, shallow search rather than a brute-force computation.Here is why it performs so efficiently:1. The Search Tree is Extremely ShallowEven though the algorithm is recursive, it doesn't drill down thousands of levels. It typically follows a very short hierarchy of separators:Double Newlines (\n\n) – ParagraphsSingle Newlines (\n) – SentencesSpaces ( ) – WordsEmpty Strings ("") – CharactersIn most cases, the recursion stops after just 2 or 3 levels because the "paragraphs" or "sentences" already fit within your chunk_size. It isn't searching for the best possible split; it’s searching for the first valid split in a predefined priority list.2. Linear Complexity $O(n)$The algorithm effectively makes a single pass (or a very small constant number of passes) over the text. It identifies the positions of the separators and calculates the length of the resulting strings. Because it isn't performing complex semantic analysis or running a neural network during the split, the overhead is mostly just string manipulation, which is highly optimized in languages like Python (using C-based string methods) or Rust.3. Slicing vs. CopyingMost modern implementations use string views or efficient slicing. Instead of creating entirely new copies of the text at every recursive branch, the algorithm keeps track of indices (start and end points). It only "realizes" the chunk into a new string once the final split point is determined. This keeps the memory footprint low and the execution speed high.
+
+
+#3 Document structure-based
+Some documents have an inherent structure, such as HTML, Markdown, or JSON files. In these cases, it’s beneficial to split the document based on its structure, as it often naturally groups semantically related text. Key benefits of structure-based splitting:
+Preserves the logical organization of the document
+Maintains context within each chunk
+Can be more effective for downstream tasks like retrieval or summarization
+Examples of structure-based splitting:
+Markdown: Split based on headers (e.g., #, ##, ###)
+HTML: Split using tags
+JSON: Split by object or array elements
+Code: Split by functions, classes, or logical blocks
+Available text splitters:
+Split Markdown
+Split JSON
+Split code
+Split HTML
+
+

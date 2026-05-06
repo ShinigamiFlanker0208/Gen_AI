@@ -15,6 +15,7 @@ python-dotenv
 # LangChain Core
 langchain
 langchain-core
+langchain-chroma
 
 # OpenAI Integration
 langchain-openai
